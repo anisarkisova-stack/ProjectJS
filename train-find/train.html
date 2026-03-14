@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="../reset.css">
+    <link rel="stylesheet" href="./train.css">
+    
+</head>
+<body>
+     <header>
+        <div class="head">
+        <div class="content">
+            <div>
+                <h1><a href="../index.html"><img src="../photo/logo.png" alt="logo"></a></h1>
+            </div>
+            <div>
+                <button class="btn1">ბილეთის შემოწმება/დაბრუნება</button>
+            </div>
+        </div>
+        <div>
+             <div class="content2">
+               <p class="text">აირჩიეთ თქვენთვის სასურველი მატარებელი</p>
+            </div>
+
+        </div>    
+        </div>
+        
+    </header>
+
+    <main>
+    <section class="train-section">
+
+      <div class="route-badge">
+        <span class="badge-station" id="badge-from">—</span>
+        <span class="badge-arrow">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <line x1="5" y1="12" x2="19" y2="12"/>
+            <polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </span>
+        <span class="badge-station" id="badge-to">—</span>
+        <span class="badge-dot"></span>
+        <span class="badge-meta" id="badge-date">—</span>
+        <span class="badge-dot"></span>
+        <span class="badge-meta" id="badge-pass">—</span>
+      </div>
+
+      <div class="train-table">
+        <div class="table-title">მატარებლების ჩამონათვალი</div>
+        <div class="table-head">
+          <span>მატარებლის სახელი</span>
+          <span>გამგზავრება</span>
+          <span>ჩასვლა</span>
+          <span></span>
+        </div>
+        <div id="train-list"></div>
+        <div class="train-loading" id="train-loading">
+          <div class="spinner"></div>
+          <p>იტვირთება...</p>
+        </div>
+        <div class="train-empty" id="train-empty">
+          <svg width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <p>მატარებელი ვერ მოიძებნა</p>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+   <footer class="foot">
+        <div class="end">
+        <div class="line"></div>
+        <p class="foot-txt">©2023 <a href="#">Step Railway.</a> ყველა უფლება დაცულია.</p>    
+        </div>
+        
+
+    </footer>
+
+    <script src="./find-script.js"></script>
+</body>
+</html>

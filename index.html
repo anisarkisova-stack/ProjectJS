@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./reset.css">
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <header>
+        <div class="head">
+        <div class="content">
+  <div>
+    <h1><a href="./index.html"><img src="./photo/logo.png" alt="logo"></a></h1>
+  </div>
+  <div class="header-actions">
+                <button class="btn1" onclick="window.location.href='../check/check.html'">ბილეთის შემოწმება/დაბრუნება</button>           
+
+    <a href="./auth/auth.html" class="btn-auth" id="header-auth-btn">
+      <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <circle cx="12" cy="8" r="4"/>
+        <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+      </svg>
+      <span id="header-auth-label">Sign In / Register</span>
+    </a>
+  </div>
+</div>
+        <div>
+             <div class="content2">
+                <p class="text1">შეიძინეთ მატარებლის ბილეთები ონლაინ</p>
+                <p class="text2">გისურვებთ ბედნიერ მგზავრობას</p>
+            </div>
+
+        </div>    
+        </div>
+        
+    </header>
+    <main>
+<section class="center">
+
+<div class="booking-card">
+  <p class="booking-card__label">დაჯავშნეთ მატარებლის ბილეთი</p>
+  <div class="booking-form" id="booking-form">
+
+    <div class="booking-field">
+      <button type="button" id="btn-from">
+        <span>საიდან</span>
+        <svg width="16" height="16" fill="none" stroke="#94a3b8" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <input type="hidden" name="from" id="input-from" required />
+      <ul class="booking-dropdown" id="drop-from"></ul>
+    </div>
+
+    <div class="booking-field">
+      <button type="button" id="btn-to">
+        <span>სად</span>
+        <svg width="16" height="16" fill="none" stroke="#94a3b8" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <input type="hidden" name="to" id="input-to" required />
+      <ul class="booking-dropdown" id="drop-to"></ul>
+    </div>
+
+    <div class="booking-field">
+      <button type="button" id="btn-date">
+        <span>გამგზავრების თარიღი</span>
+        <svg width="16" height="16" fill="none" stroke="#94a3b8" stroke-width="2" viewBox="0 0 24 24">
+          <rect x="3" y="4" width="18" height="18" rx="2"/>
+          <line x1="16" y1="2" x2="16" y2="6"/>
+          <line x1="8" y1="2" x2="8" y2="6"/>
+          <line x1="3" y1="10" x2="21" y2="10"/>
+        </svg>
+      </button>
+      <input type="hidden" name="date" id="input-date" required />
+      <div class="booking-calendar" id="cal">
+        <div class="booking-calendar__head">
+          <button type="button" id="cal-prev">&#8249;</button>
+          <span id="cal-title"></span>
+          <button type="button" id="cal-next">&#8250;</button>
+        </div>
+        <div class="booking-calendar__days">
+          <span>კვ</span><span>ორ</span><span>სა</span>
+          <span>ოთ</span><span>ხუ</span><span>პა</span><span>შა</span>
+        </div>
+        <div class="booking-calendar__grid" id="cal-grid"></div>
+        <div class="booking-calendar__foot">
+          <button type="button" id="cal-today">დღეს</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="booking-field">
+      <input type="number" name="passengers" id="passengers" min="1" max="99" value="1" placeholder="მგზავრების რაოდენობა" required />
+    </div>
+
+    <button type="button" class="booking-submit" id="btn-search">მატარებლის მოძებნა</button>
+  </div>
+</div>
+
+<div class="booking-overlay" id="booking-overlay"></div>
+</section>
+<section class="decoration">
+    <div class="photo"><img src="./photo/trainticket.png" alt="train"></div>
+    <div class="decoration-fit">
+        <div class="img-text">
+        <p class="p1">მატარებლის ბილეთები</p>
+        <p class="p2">რკინიგზის ბილეთების შესაძენად თქვენ დაგჭირდებათ თითოეული <br>მგზავრის პირადი ნომერი. გთხოვთ მოამზადოთ ეს ინფორმაცია <br> წინასწარ.</p>
+        </div>
+        <div class="text-object">
+            <div class="object2">
+                <div class="object">
+                    <img class="photos" src="./photo/unoffer.png" alt="img">
+                    <p>შეუზღუდავი <br>შეთავაზებები</p>
+                </div>
+                <div class="object">
+                    <img class="photos" src="./photo/secure100.png" alt="img">
+                    <p>100% უსაფრთხო</p>
+                </div>
+            </div>
+            <div class="object2">
+                <div class="object">
+                  <img class="photos" src="./photo/suppor24.png" alt="img">
+                    <p>24X7 მხარდაჭერა</p>  
+                </div>
+                <div class="object">
+                    <img class="photos" src="./photo/truspay.png" alt="img">
+                    <p>100% უსაფრთხო გადახდა</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+    </main>
+    <footer class="foot">
+        <div class="end">
+        <div class="line"></div>
+        <p class="foot-txt">©2023 <a href="#">Step Railway.</a> ყველა უფლება დაცულია.</p>    
+        </div>
+        
+
+    </footer>
+    <script src="./script.js"></script>
+</body>
+</html>

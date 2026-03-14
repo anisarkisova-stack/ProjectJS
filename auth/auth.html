@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Step Railway – შესვლა / რეგისტრაცია</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@300;400;600;700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./auth-style.css" />
+</head>
+<body>
+<header class="auth-header">
+    <a href="../index.html" class="auth-header__logo">
+      <img src="../photo/logo.png" alt="Step Railway" />
+    </a>
+    <p class="auth-header__tagline">სარკინიგზო ბილეთები ონლაინ</p>
+  </header>
+
+  <main class="auth-main">
+
+    <div class="auth-card">
+      <div class="auth-tabs" id="auth-tabs-bar">
+        <button class="auth-tab auth-tab--active" id="tab-signin" onclick="showTab('signin')">შესვლა</button>
+        <button class="auth-tab" id="tab-signup" onclick="showTab('signup')">რეგისტრაცია</button>
+        <div class="auth-tab__indicator" id="tab-indicator"></div>
+      </div>
+
+      <form class="auth-form" id="form-signin" onsubmit="handleSignIn(event)" novalidate>
+        <p class="auth-form__sub">შედით თქვენს ანგარიშზე</p>
+
+        <div class="form-group">
+          <label for="signin-email">ელ. ფოსტა</label>
+          <input type="email" id="signin-email" name="email" placeholder="name@example.com" required autocomplete="email"/>
+        </div>
+
+        <div class="form-group">
+          <label for="signin-password">პაროლი</label>
+          <div class="input-eye">
+            <input type="password" id="signin-password" name="password" placeholder="••••••••" required autocomplete="current-password"/>
+            <button type="button" class="eye-btn" onclick="togglePass('signin-password',this)">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="signin-error" class="auth-error hidden"></div>
+
+        <button type="submit" class="auth-submit" id="signin-btn">
+          <span>შესვლა</span>
+          <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+
+        <p class="auth-switch" style="margin-top:10px;">
+          <a href="#" onclick="showRecovery();return false;">დაგავიწყდათ პაროლი?</a>
+        </p>
+      </form>
+
+      <div class="auth-form hidden" id="form-recovery" style="padding-top:0;">
+        <h2 class="auth-form__title">პაროლის აღდგენა</h2>
+        <p class="auth-form__sub">მიუთითეთ ელ. ფოსტა — გამოგიგზავნით ინსტრუქციას</p>
+
+        <div class="form-group">
+          <label for="rec-email">ელ. ფოსტა</label>
+          <input type="email" id="rec-email" placeholder="name@example.com" autocomplete="email"/>
+        </div>
+
+        <div id="recovery-error"   class="auth-error   hidden"></div>
+        <div id="recovery-success" class="auth-success hidden"></div>
+
+        <button type="button" class="auth-submit" id="recovery-btn" onclick="handleRecovery()">
+          <span id="recovery-btn-text">კოდის გაგზავნა</span>
+          <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+        <p class="auth-switch" style="margin-top:14px;">
+          <a href="#" onclick="showTab('signin');return false;">← უკან შესვლაზე</a>
+        </p>
+      </div>
+
+      <form class="auth-form hidden" id="form-signup" onsubmit="handleSignUp(event)" novalidate>
+        <h2 class="auth-form__title">შექმენით ანგარიში</h2>
+        <p class="auth-form__sub">შეავსეთ ყველა ველი</p>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="signup-firstName">სახელი</label>
+            <input type="text" id="signup-firstName" name="firstName" placeholder="სახელი" required />
+          </div>
+          <div class="form-group">
+            <label for="signup-lastName">გვარი</label>
+            <input type="text" id="signup-lastName" name="lastName" placeholder="გვარი" required />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="signup-age">ასაკი</label>
+            <input type="number" id="signup-age" name="age" placeholder="ასაკი" min="1" max="120" required />
+          </div>
+          <div class="form-group">
+            <label for="signup-gender">სქესი</label>
+            <select id="signup-gender" name="gender" required onchange="updateAvatarPreview(this.value)">
+              <option value="">—  —</option>
+              <option value="MALE">მამრობითი</option>
+              <option value="FEMALE">მდედრობითი</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="signup-email">ელ. ფოსტა</label>
+          <input type="email" id="signup-email" name="email" placeholder="name@example.com" required autocomplete="email"/>
+        </div>
+
+        <div class="form-group">
+          <label for="signup-password">პაროლი</label>
+          <div class="input-eye">
+            <input type="password" id="signup-password" name="password" placeholder="მინ. 6 სიმბოლო" required autocomplete="new-password"/>
+            <button type="button" class="eye-btn" onclick="togglePass('signup-password',this)">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="signup-phone">ტელეფონი</label>
+          <input type="tel" id="signup-phone" name="phone" placeholder="+995 5XX XXX XXX" required />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="signup-address">მისამართი</label>
+            <input type="text" id="signup-address" name="address" placeholder="ქუჩა, ქალაქი" required />
+          </div>
+          <div class="form-group">
+            <label for="signup-zipCode">Zip კოდი</label>
+            <input type="text" id="signup-zipCode" name="zipcode" placeholder="0100" required />
+          </div>
+        </div>
+
+        <input type="hidden" id="signup-avatar" name="avatar" />
+
+        <div id="signup-error"   class="auth-error   hidden"></div>
+        <div id="signup-success" class="auth-success hidden"></div>
+
+        <button type="submit" class="auth-submit" id="signup-btn">
+          <span>რეგისტრაცია</span>
+          <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+        <p class="auth-switch">უკვე გაქვთ ანგარიში? <a href="#" onclick="showTab('signin');return false;">შედით</a></p>
+      </form>
+    </div>
+
+    <div class="user-panel hidden" id="user-panel" style="margin: 0 auto;">
+      <div class="user-panel__avatar" id="user-avatar-img">👤</div>
+      <h3 id="user-name">—</h3>
+      <p id="user-email-display">—</p>
+      <p id="user-age-display">—</p>
+
+      <div class="change-pass-section" id="change-pass-section">
+        <button class="change-pass-toggle" id="change-pass-toggle" onclick="toggleChangePass()">
+           პაროლის შეცვლა
+          <svg id="toggle-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+
+        <div class="change-pass-form hidden" id="change-pass-form">
+          <div class="form-group" style="margin-top:16px;">
+            <label for="cp-old">მიმდინარე პაროლი</label>
+            <div class="input-eye">
+              <input type="password" id="cp-old" placeholder="••••••••" />
+              <button type="button" class="eye-btn" onclick="togglePass('cp-old',this)">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="cp-new">ახალი პაროლი</label>
+            <div class="input-eye">
+              <input type="password" id="cp-new" placeholder="მინ. 6 სიმბოლო" />
+              <button type="button" class="eye-btn" onclick="togglePass('cp-new',this)">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="cp-confirm">გაიმეორეთ ახალი პაროლი</label>
+            <div class="input-eye">
+              <input type="password" id="cp-confirm" placeholder="••••••••" />
+              <button type="button" class="eye-btn" onclick="togglePass('cp-confirm',this)">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div id="change-error"   class="auth-error   hidden"></div>
+          <div id="change-success" class="auth-success hidden"></div>
+
+          <button type="button" class="auth-submit" id="change-btn" onclick="handleChangePassword()" style="margin-top:4px;">
+            <span id="change-btn-text">შეცვლა</span>
+            <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <button class="auth-submit logout-btn" onclick="logOut()">გამოსვლა</button>
+    </div>
+
+  </main>
+
+  <footer class="auth-footer">
+    <p>©2023 <a href="../index.html">Step Railway.</a> ყველა უფლება დაცულია.</p>
+  </footer>
+
+
+  <script src="./auth-script.js"></script>
+</body>
+</html>

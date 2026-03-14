@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="../reset.css">
+    <link rel="stylesheet" href="./booking-style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Noto+Sans+Georgian:wght@300;400;500;600&display=swap" rel="stylesheet">
+<body>
+ <header>
+  <div class="head">
+    <div class="content">
+      <div>
+        <h1><a href="../index.html"><img src="../photo/logo.png" alt="STEP RAILWAY"/></a></h1>
+      </div>
+      <div>
+                <button class="btn1" onclick="window.location.href='../check/check.html'">ბილეთის შემოწმება/დაბრუნება</button>           
+      </div>
+    </div>
+    <div class="content2">
+      <p class="text">მგზავრის მონაცემები</p>
+    </div>
+  </div>
+</header>
+
+<!-- <div class="page-layout">
+
+  <div class="left-col">
+
+    <div class="card section">
+      <div class="section__title">შეიყვანეთ თქვენი მონაცემები</div>
+      <div class="train-card" id="trainInfoRow"></div>
+    </div>
+
+    <div class="card section">
+      <div class="section__title">საკონტაქტო ინფორმაცია</div>
+      <div class="contact-row">
+        <input id="contactEmail" type="email" class="field" placeholder="იმეილი"
+               oninput="state.contact.email=this.value;save()"/>
+        <input id="contactPhone" type="tel" class="field" placeholder="ტელეფონის ნომერი"
+       maxlength="9"
+       oninput="handlePhone(this)"/>
+<span class="phone-error" id="phoneError">ტელეფონი უნდა შეიცავდეს 9 ციფრს</span>
+      </div>
+    </div>
+
+    <div class="card section">
+      <div class="section__title">მგზავრების ინფორმაცია</div>
+      <div id="passengersContainer"></div>
+    </div>
+
+  </div>
+
+  <aside class="calc-sidebar card calc-section">
+    <div class="section__title">ინვოისი</div>
+    <div id="calcRows">
+      <div class="calc-empty">ადგილები ჯერ არ არის არჩეული</div>
+    </div>
+    <div class="calc-total-bar">
+      <span class="calc-total-label">სულ გადასახდელი:</span>
+      <span class="calc-total-val" id="calcTotal">0.00₾</span>
+    </div>
+    <label class="calc-check">
+      <input type="checkbox" id="agreeCheck"/>
+      წავიკითხე და ვეთანხმები წესებს
+    </label>
+    <button class="btn-register" id="btnRegister">ბილეთის რეგისტრაცია</button>
+  </aside>
+
+</div>
+
+<div id="seatModal" class="modal-overlay" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <button class="modal__close" onclick="closeModal()">✕</button>
+
+    <div id="stepPick" class="step-pick">
+      <p class="step-hint">აირჩიეთ ვაგონი</p>
+      <div class="wagon-strip" id="wagonStrip"></div>
+    </div>
+
+    <div id="stepSeats" class="step-seats hidden">
+      <button class="btn-back-wagon" onclick="backToWagons()">← ვაგონის შეცვლა</button>
+      <div class="modal__wagon-label" id="wagonLabel"></div>
+      <div class="wagon-price-badge" id="wagonPriceBadge"></div>
+      <div class="seat-map-wrap">
+        <div class="seat-map" id="seatMap"></div>
+      </div>
+      <div class="modal__legend">
+        <span class="leg leg--free"></span>თავისუფალი&nbsp;&nbsp;
+        <span class="leg leg--taken"></span>დაკავებული&nbsp;&nbsp;
+        <span class="leg leg--mine"></span>არჩეული
+      </div>
+      <button class="btn-confirm" onclick="confirmSeat()">დადასტურება</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div> -->
+<div class="page-layout">
+
+  <!-- LEFT COLUMN -->
+  <div class="left-col">
+
+    <!-- TRAIN INFO -->
+    <div class="card section">
+      <div class="section__title">შეიყვანეთ თქვენი მონაცემები</div>
+      <div class="train-card" id="trainInfoRow"></div>
+    </div>
+
+    <!-- CONTACT -->
+    <div class="card section">
+      <div class="section__title">საკონტაქტო ინფორმაცია</div>
+      <div class="contact-row">
+        <div class="field-wrap">
+          <input id="contactEmail" type="email" class="field" placeholder="იმეილი"
+                 oninput="state.contact.email=this.value;save()"/>
+        </div>
+        <div class="field-wrap">
+          <input id="contactPhone" type="tel" class="field" placeholder="ტელეფონის ნომერი"
+                 maxlength="9"
+                 oninput="handlePhone(this)"/>
+          <span class="phone-error" id="phoneError">ტელეფონი უნდა შეიცავდეს 9 ციფრს</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PASSENGERS -->
+    <div class="card section">
+      <div class="section__title">მგზავრების ინფორმაცია</div>
+      <div id="passengersContainer"></div>
+    </div>
+
+  </div><!-- /left-col -->
+
+  <!-- CALCULATION SIDEBAR -->
+  <aside class="calc-sidebar card calc-section">
+    <div class="section__title">ინვოისი</div>
+    <div id="calcRows">
+      <div class="calc-empty">ადგილები ჯერ არ არის არჩეული</div>
+    </div>
+    <div class="calc-total-bar">
+      <span class="calc-total-label">სულ გადასახდელი:</span>
+      <span class="calc-total-val" id="calcTotal">0.00₾</span>
+    </div>
+    <label class="calc-check">
+      <input type="checkbox" id="agreeCheck"/>
+      წავიკითხე და ვეთანხმები წესებს
+    </label>
+    <button class="btn-register" id="btnRegister">ბილეთის რეგისტრაცია</button>
+  </aside>
+
+</div><!-- /page-layout -->
+
+<!-- SEAT SELECTION MODAL -->
+<div id="seatModal" class="modal-overlay" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <button class="modal__close" onclick="closeModal()">✕</button>
+
+    <!-- STEP 1 — wagon list (images + names from API) -->
+    <div id="stepPick" class="step-pick">
+      <p class="step-hint">აირჩიეთ ვაგონი</p>
+      <div class="wagon-strip" id="wagonStrip"></div>
+    </div>
+
+    <!-- STEP 2 — seat grid (seats, prices, isOccupied all from API) -->
+    <div id="stepSeats" class="step-seats hidden">
+      <button class="btn-back-wagon" onclick="backToWagons()">← ვაგონის შეცვლა</button>
+      <div class="modal__wagon-label" id="wagonLabel"></div>
+      <div class="wagon-price-badge" id="wagonPriceBadge"></div>
+      <div class="seat-map-wrap">
+        <div class="seat-map" id="seatMap"></div>
+      </div>
+      <div class="modal__legend">
+        <span class="leg leg--free"></span>თავისუფალი&nbsp;&nbsp;
+        <span class="leg leg--taken"></span>დაკავებული&nbsp;&nbsp;
+        <span class="leg leg--mine"></span>არჩეული
+      </div>
+      <button class="btn-confirm" onclick="confirmSeat()">დადასტურება</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<footer class="foot">
+  <div class="end">
+    <div class="line"></div>
+    <p class="foot-txt">©2025 <a href="#">Step Railway.</a> ყველა უფლება დაცულია.</p>
+  </div>
+</footer>
+
+
+    <script src="./booking-script.js"></script>
+</body>
+</html>
